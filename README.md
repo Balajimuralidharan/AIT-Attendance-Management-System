@@ -1,88 +1,162 @@
-# Student Attendance Management System (Web + Windows Desktop)
+# AIT Attendance Management System
 
-Phase 1 starter: FastAPI + MySQL + React + Vite + pywebview.
+A student attendance management application built with **FastAPI, Python, React, MySQL and LangGraph**, with support for a Windows desktop interface.
+
+## Overview
+
+AIT Attendance Management System helps educational institutions manage student records and attendance through a web-based interface and Windows desktop application.
+
+## Features
+
+- **Student Management** – Create, view, update and manage student records.
+- **Attendance Management** – Record and manage student attendance.
+- **Admin Authentication** – Secure administrator login and protected application access.
+- **AI Attendance Assistant** – Ask attendance-related questions using an AI-powered assistant.
+- **Web Interface** – Responsive frontend built with React and Vite.
+- **Windows Desktop Application** – Desktop experience powered by pywebview.
+- **MySQL Database** – Persistent storage using SQLAlchemy.
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Backend | Python, FastAPI |
+| Frontend | React, Vite, JavaScript |
+| Database | MySQL |
+| ORM | SQLAlchemy |
+| AI Integration | LangGraph |
+| Desktop | pywebview |
+| API Documentation | FastAPI / Swagger |
+
+## Project Structure
+
+```text
+AIT-Attendance-Management-System/
+├── backend/
+│   ├── app/
+│   │   ├── ai/
+│   │   ├── routers/
+│   │   ├── database.py
+│   │   ├── main.py
+│   │   ├── models.py
+│   │   ├── schemas.py
+│   │   └── security.py
+│   ├── .env.example
+│   ├── requirements.txt
+│   └── run_api.py
+├── frontend/
+│   ├── electron/
+│   ├── src/
+│   ├── package.json
+│   └── vite.config.js
+├── desktop/
+│   ├── AttendAI.iss
+│   ├── run_desktop.py
+│   └── requirements.txt
+├── .gitignore
+└── README.md
+```
 
 ## Requirements
-- Windows 10/11
+
+- Windows 10 or Windows 11
 - Python 3.11+
 - Node.js 20+
 - MySQL Server 8+
-- VS Code (recommended)
+- Git
 
-## 1. Create the database
-Open MySQL Workbench or the MySQL command line and run:
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Balajimuralidharan/AIT-Attendance-Management-System.git
+cd AIT-Attendance-Management-System
+```
+
+### 2. Configure the MySQL database
+
+Create a database:
 
 ```sql
 CREATE DATABASE student_attendance
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
 ```
 
-The backend creates the `students` table automatically when it starts.
-
-## 2. Backend setup
-Open a terminal in `backend`:
+### 3. Configure the backend
 
 ```powershell
+cd backend
+
 py -3.11 -m venv .venv
+
 .\.venv\Scripts\Activate.ps1
+
 python -m pip install --upgrade pip
+
 pip install -r requirements.txt
+
 Copy-Item .env.example .env
 ```
 
-Edit `backend/.env` and set your actual MySQL username/password.
-Default example:
-`mysql+pymysql://root:YOUR_PASSWORD@127.0.0.1:3306/student_attendance`
+Edit `backend/.env` and configure your local MySQL connection.
 
-Start the API:
+Example:
+
+```env
+DATABASE_URL=mysql+pymysql://root:YOUR_PASSWORD@127.0.0.1:3306/student_attendance
+CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+```
+
+Replace `YOUR_PASSWORD` with your local MySQL password.
+
+Start the backend:
 
 ```powershell
 uvicorn app.main:app --reload
 ```
 
-Check:
-- API health: http://127.0.0.1:8000/health
-- Interactive API docs: http://127.0.0.1:8000/docs
+API documentation:
 
-## 3. Web frontend setup
-Open a second terminal in `frontend`:
+http://127.0.0.1:8000/docs
+
+### 4. Configure the frontend
+
+Open another terminal:
 
 ```powershell
+cd frontend
+
 npm install
+
 npm run dev
 ```
 
-Open the URL printed by Vite, usually http://127.0.0.1:5173.
+Open the Vite development URL, usually:
 
-## 4. Windows desktop mode
-Keep the backend and Vite frontend running. Open a third terminal in `desktop`:
+http://127.0.0.1:5173
 
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python run_desktop.py
-```
+### 5. Windows desktop application
 
-The desktop window opens the same React application. This starter uses the development server; later we can package it as an installable `.exe`.
+Desktop application and installer configuration are available in the `desktop/` directory. Refer to the included desktop scripts and requirements for the desktop build environment.
 
-## 5. Test the first module
-In the UI:
-1. Add a student with a unique roll number and email.
-2. Confirm the student appears in the table.
-3. Search by name, roll number or email.
-4. Edit a student's name, email or department.
-5. Delete a test record.
+## Security Notes
 
-You can also test in Swagger at `/docs`:
-- `POST /api/students`
-- `GET /api/students`
-- `GET /api/students/{student_id}`
-- `PUT /api/students/{student_id}`
-- `DELETE /api/students/{student_id}`
+- Never upload `.env` files or database credentials.
+- Do not commit API keys, passwords or private student information.
+- Use `.env.example` as a configuration template.
+- Use your own MySQL database and administrator credentials.
 
-## Project scope and next phases
-- This is the first working milestone: student CRUD and database connectivity.
-- Authentication, roles, attendance sessions, attendance marking, reporting and LangGraph agent tools are intentionally separate upcoming milestones.
-- Never put database passwords or API keys in frontend code or commit `.env`.
+## Project Status
+
+**AIT Attendance Management System – Version 1**
+
+This repository contains the first version of the student attendance management project.
+
+## Author
+
+**Balajimuralidharan**
+
+GitHub: https://github.com/Balajimuralidharan
+
