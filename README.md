@@ -160,3 +160,26 @@ This repository contains the first version of the student attendance management 
 
 GitHub: https://github.com/Balajimuralidharan
 
+
+## Application Screenshots
+
+### Admin Login
+![Admin Login](screenshots/login.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Student Management
+![Student Management](screenshots/student-management.png)
+
+### Attendance Management
+![Attendance Management](screenshots/attendance.png)
+
+### Low Attendance Alerts
+![Low Attendance Alerts](screenshots/low-attendance.png)
+
+### Reports & Analytics
+![Reports and Analytics](screenshots/reports-analytics.png)
+
+### AI Assistant
+![AI Assistant](screenshots/ai-assistant.png)
