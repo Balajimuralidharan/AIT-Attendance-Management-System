@@ -1,0 +1,55 @@
+﻿# Python
+.venv/
+**/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node.js
+node_modules/
+**/node_modules/
+.vite/
+
+# Build and packaging
+dist/
+build/
+*.spec
+
+# Database and backups
+*.sql
+*.sql.gz
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.bak
+
+# Logs and temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Executables and installers
+*.exe
+*.msi
+*.dll
+
+# Installer output
+desktop/installer/
+
+# Python packaging
+*.egg-info/
+.pyinstaller/
